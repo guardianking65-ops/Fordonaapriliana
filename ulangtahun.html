@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Dona Apriliana ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  overflow: hidden;
+  color: white;
+}
+
+/* Background glow */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,77,109,0.15), transparent 60%);
+  animation: bgMove 12s linear infinite;
+}
+
+@keyframes bgMove {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-100px,-100px); }
+  100% { transform: translate(0,0); }
+}
+
+/* Card */
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  padding: 30px 20px;
+  border-radius: 20px;
+  max-width: 90%;
+  width: 500px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+
+/* TEXT */
+#text {
+  font-size: clamp(22px, 5vw, 40px);
+  line-height: 1.4;
+  min-height: 90px;
+  margin-bottom: 10px;
+  transition: all 0.6s ease;
+}
+
+/* Animasi */
+.fade-out {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+.fade-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Style */
+.name {
+  font-size: clamp(26px, 6vw, 48px);
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff4d6d, #ff9a9e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight { color: #ffd6e0; font-style: italic; }
+.bold { font-weight: bold; }
+.glow { color: #ff758c; text-shadow: 0 0 10px #ff758c; }
+
+/* Button */
+button {
+  margin-top: 10px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4d6d, #ff758c);
+  color: white;
+  cursor: pointer;
+  font-size: clamp(14px, 3vw, 18px);
+}
+
+/* Love jatuh */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity:1;}
+  100% { transform: translateY(110vh); opacity:0;}
+}
+
+/* Burst */
+.love-burst {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 16px;
+  animation: burst 1s ease-out forwards;
+}
+
+.love-particle {
+  position: absolute;
+  color: #ff758c;
+  font-size: 12px;
+  animation: particle 1s ease-out forwards;
+}
+
+@keyframes burst {
+  0% { opacity:1; transform: translate(0,0);}
+  100% { opacity:0; transform: translate(var(--x), var(--y));}
+}
+
+@keyframes particle {
+  0% { opacity:1; transform: translate(0,0);}
+  100% { opacity:0; transform: translate(var(--x), var(--y));}
+}
+
+/* Credit */
+.credit {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIK MP3 -->
+<audio id="music" autoplay loop muted preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <div id="text" class="fade-in">Klik pelan ya ❤️</div>
+  <button onclick="nextText()">Lanjut</button>
+</div>
+
+<div class="credit">Created with ❤️ by Mas Ardi</div>
+
+<script>
+const messages = [
+  "Hai...",
+  "<span class='name'>Dona Apriliana</span>",
+  "Selamat ulang tahun 🎂",
+  "<span class='highlight'>Semoga harimu selalu indah</span>",
+  "<span class='bold'>Dan semua mimpimu tercapai ✨</span>",
+  "Aku kagum sama kamu 😊",
+  "Semoga suatu hari...",
+  "<span class='name'>Aku bisa jadi bagian dari bahagiamu ❤️</span>"
+];
+
+let index = 0;
+const textEl = document.getElementById("text");
+const card = document.getElementById("card");
+const music = document.getElementById("music");
+
+/* 🔊 UNMUTE OTOMATIS SAAT INTERAKSI */
+function startMusic() {
+  music.muted = false;
+  music.play().catch(()=>{});
+}
+
+document.body.addEventListener("click", startMusic, { once: true });
+document.body.addEventListener("touchstart", startMusic, { once: true });
+
+function nextText() {
+
+  startMusic();
+
+  if (index < messages.length) {
+
+    textEl.classList.remove("fade-in");
+    textEl.classList.add("fade-out");
+
+    setTimeout(() => {
+      textEl.innerHTML = messages[index];
+
+      textEl.classList.remove("fade-out");
+      textEl.classList.add("fade-in");
+
+      burst();
+      particles();
+
+      index++;
+    }, 250);
+
+  } else {
+    textEl.innerHTML = "❤️ Terima kasih ❤️";
+  }
+}
+
+/* efek luar */
+function burst() {
+  const rect = textEl.getBoundingClientRect();
+
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement("div");
+    el.className = "love-burst";
+    el.innerHTML = "❤";
+
+    el.style.left = rect.left + rect.width/2 + "px";
+    el.style.top = rect.top + rect.height/2 + "px";
+
+    el.style.setProperty('--x', (Math.random()-0.5)*200+"px");
+    el.style.setProperty('--y', (Math.random()-0.5)*200+"px");
+
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1000);
+  }
+}
+
+/* efek dalam card */
+function particles() {
+  const rect = card.getBoundingClientRect();
+
+  for (let i = 0; i < 15; i++) {
+    const el = document.createElement("div");
+    el.className = "love-particle";
+    el.innerHTML = "❤";
+
+    el.style.left = Math.random()*rect.width + "px";
+    el.style.top = Math.random()*rect.height + "px";
+
+    el.style.setProperty('--x', (Math.random()-0.5)*80+"px");
+    el.style.setProperty('--y', (Math.random()-0.5)*80+"px");
+
+    card.appendChild(el);
+    setTimeout(()=>el.remove(),1000);
+  }
+}
+
+/* love jatuh */
+setInterval(()=>{
+  const el = document.createElement("div");
+  el.className = "heart";
+  el.innerHTML = "❤";
+
+  el.style.left = Math.random()*100+"vw";
+  el.style.animationDuration = (Math.random()*3+3)+"s";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+},600);
+</script>
+
+</body>
+</html>
